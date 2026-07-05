@@ -74,7 +74,7 @@ class Stack(List[T]):
     def copy(self) -> "Stack[T]":
         """Returns a copy of the current Stack."""
         copy = super().copy()
-        return Stack(*copy)
+        return Stack(*copy, max_length=self._max_length)
 
     @property
     def first(self) -> Optional[T]:

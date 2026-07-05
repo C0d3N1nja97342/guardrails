@@ -56,6 +56,21 @@ def test_push_truncates():
     assert stack[-1] == 2
 
 
+def test_copy_preserves_max_length():
+    """Stack.copy() should preserve the max_length constraint so the
+    copy stays bounded like the original."""
+    stack = Stack(1, 2, 3, max_length=3)
+    copy = stack.copy()
+
+    assert copy._max_length == 3
+
+    # Pushing beyond max_length should truncate on the copy too
+    copy.push(4)
+    assert len(copy) == 3
+    assert copy[-1] == 4
+    assert copy[0] == 2  # 1 was truncated
+
+
 @pytest.mark.parametrize(
     "search_value,expected_index", [(1, 0), (2, 4), (3, 5), (5, None)]
 )
